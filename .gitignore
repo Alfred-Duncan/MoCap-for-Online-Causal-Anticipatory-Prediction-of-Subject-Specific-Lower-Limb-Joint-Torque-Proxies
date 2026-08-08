@@ -1,0 +1,53 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local environments
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Raw and generated data
+*.mp4
+*.avi
+*.mov
+*.pcm
+*.npz
+*.npy
+*.csv
+*.xlsx
+*.json
+
+# Model artifacts
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Generated media and reports
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.pptx
+*.log
+
+# Pipeline output directories
+alignment_outputs/
+**/masks/
+**/oriented_frames/
+**/*_frames/
+**/preview_3d_right_leg/
+**/results/
+**/results_online/
+**/figures/
+**/tables/
+**/splits/
+**/datasets/
+emg_tcn_coarse_phase_torque*/
+05_emg_torque_intent_model/emg_*_coarse_phase_torque*/
