@@ -1,0 +1,34 @@
+﻿episode_id,block_id,split,split_strategy,coarse_phase,fine_phase,start_sample,end_sample,start_sec,end_sec,duration_sec,purge_gap_sec
+0,ep000_train,train,purged_blocked_within_episode,stand,initial_stand,0,1464,0.0,1.465,1.465,0.7
+0,ep000_val,val,purged_blocked_within_episode,stand,initial_stand,2165,2915,2.165,2.916,0.751,0.7
+0,ep000_test,test,purged_blocked_within_episode,stand,initial_stand,3616,4366,3.616,4.367,0.751,0.7
+7,ep007_full,train,episode_group,speed_up_walk,speed_up_walk @ 1.25 km/h,4367,27632,4.367,27.633,23.266,2.0
+2,ep002_full,train,episode_group,speed_up_walk,speed_up_walk @ 1.75 km/h,27633,41999,27.633,42.0,14.367,2.0
+10,ep010_full,train,episode_group,speed_up_walk,speed_up_walk @ 2.00 km/h,42000,55699,42.0,55.7,13.7,2.0
+9,ep009_full,train,episode_group,speed_up_walk,speed_up_walk @ 2.25 km/h,55700,73416,55.7,73.417,17.717,2.0
+12,ep012_full,train,episode_group,speed_up_walk,speed_up_walk @ 2.50 km/h,73417,80949,73.417,80.95,7.533,2.0
+1,ep001_full,train,episode_group,speed_up_walk,speed_up_walk @ 2.75 km/h,80950,88766,80.95,88.767,7.817,2.0
+3,ep003_full,train,episode_group,speed_up_walk,speed_up_walk @ 3.00 km/h,88767,103649,88.767,103.65,14.883,2.0
+4,ep004_full,val,episode_group,speed_up_walk,speed_up_walk @ 3.25 km/h,103650,114982,103.65,114.983,11.333,2.0
+6,ep006_full,val,episode_group,speed_up_walk,speed_up_walk @ 3.50 km/h,114983,122149,114.983,122.15,7.167,2.0
+8,ep008_full,test,episode_group,speed_up_walk,speed_up_walk @ 3.75 km/h,122150,131182,122.15,131.183,9.033,2.0
+5,ep005_full,test,episode_group,speed_up_walk,speed_up_walk @ 4.00 km/h,131183,140016,131.183,140.017,8.834,2.0
+11,ep011_full,test,episode_group,speed_up_walk,speed_up_walk @ 4.25 km/h,140017,155782,140.017,155.783,15.766,2.0
+13,ep013_full,train,episode_group,fast_jog,fast_jog_or_jump @ 4.75 km/h,155783,171499,155.783,171.5,15.717,2.0
+14,ep014_full,val,episode_group,fast_jog,fast_jog_or_jump @ 5.00 km/h,171500,178499,171.5,178.5,7.0,2.0
+15,ep015_full,test,episode_group,fast_jog,fast_jog_or_jump @ 5.25 km/h,178500,207599,178.5,207.6,29.1,2.0
+16,ep016_train,train,purged_blocked_within_episode,slow_down_walk,slow_down_walk @ 4.00 km/h,207600,214749,207.6,214.75,7.15,2.0
+16,ep016_val,val,purged_blocked_within_episode,slow_down_walk,slow_down_walk @ 4.00 km/h,216750,219132,216.75,219.133,2.383,2.0
+16,ep016_test,test,purged_blocked_within_episode,slow_down_walk,slow_down_walk @ 4.00 km/h,221133,223516,221.133,223.517,2.384,2.0
+17,ep017_full,train,episode_group,cross_step,slow_down_cross_step @ 3.00 km/h,223517,231632,223.517,231.633,8.116,2.0
+18,ep018_full,val,episode_group,cross_step,slow_down_cross_step @ 2.75 km/h,231633,238649,231.633,238.65,7.017,2.0
+19,ep019_full,test,episode_group,cross_step,slow_down_cross_step @ 2.50 km/h,238650,248099,238.65,248.1,9.45,2.0
+20,ep020_train,train,purged_blocked_within_episode,slow_down_walk,slow_down_walk @ 2.50 km/h,248100,259609,248.1,259.61,11.51,2.0
+20,ep020_val,val,purged_blocked_within_episode,slow_down_walk,slow_down_walk @ 2.50 km/h,261610,265446,261.61,265.447,3.837,2.0
+20,ep020_test,test,purged_blocked_within_episode,slow_down_walk,slow_down_walk @ 2.50 km/h,267447,271282,267.447,271.283,3.836,2.0
+21,ep021_train,train,purged_blocked_within_episode,small_jump,small_jump,271283,275188,271.283,275.189,3.906,1.395
+21,ep021_val,val,purged_blocked_within_episode,small_jump,small_jump,276584,277885,276.584,277.886,1.302,1.395
+21,ep021_test,test,purged_blocked_within_episode,small_jump,small_jump,279281,280582,279.281,280.583,1.302,1.395
+22,ep022_train,train,purged_blocked_within_episode,squat,squat_to_stand,280583,292372,280.583,292.373,11.79,2.0
+22,ep022_val,val,purged_blocked_within_episode,squat,squat_to_stand,294373,298302,294.373,298.303,3.93,2.0
+22,ep022_test,test,purged_blocked_within_episode,squat,squat_to_stand,300303,304232,300.303,304.233,3.93,2.0

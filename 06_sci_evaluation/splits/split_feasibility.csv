@@ -1,0 +1,9 @@
+﻿coarse_phase,train_duration_sec,val_duration_sec,test_duration_sec,purge_duration_sec,total_mapped_duration_sec
+stand,1.465,0.751,0.751,1.4,4.367
+speed_up_walk,99.283,18.5,33.633,0.0,151.416
+fast_jog,15.717,7.0,29.1,0.0,51.817
+slow_down_walk,18.66,6.22,6.22,8.0,39.1
+cross_step,8.116,7.017,9.45,0.0,24.583
+small_jump,3.906,1.302,1.302,2.79,9.3
+squat,11.79,3.93,3.93,4.0,23.65
+backward,0.0,0.0,0.0,2.217,2.217

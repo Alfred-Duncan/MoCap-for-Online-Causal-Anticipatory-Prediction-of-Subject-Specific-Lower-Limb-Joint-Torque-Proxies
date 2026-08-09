@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import subprocess
 import sys
+import os
 
 import numpy as np
 import pandas as pd
@@ -28,6 +29,7 @@ PHYSIO_LOAD_SHARE = {
     "knee_yaw": 0.00,
     "ankle_yaw": 0.00,
 }
+EXTERNAL_LOAD_SCALE = float(os.environ.get("TORQUE_EXTERNAL_LOAD_SCALE", "1.0"))
 
 
 def ensure_ik() -> None:
@@ -269,7 +271,7 @@ def main() -> None:
         out[f"tau_legonly_ext_{name}_R_Nm"] = rel_ext_leg_only[name]
 
     for name in ["hip_yaw", "hip_pitch", "knee_yaw", "knee_pitch", "ankle_yaw", "ankle_pitch"]:
-        alpha = PHYSIO_LOAD_SHARE[name]
+        alpha = EXTERNAL_LOAD_SCALE * PHYSIO_LOAD_SHARE[name]
         leg = out[f"tau_legonly_{name}_R_Nm"].values
         full = out[f"tau_{name}_R_Nm"].values
         # Sign is converted to the same flexion/extension convention as the

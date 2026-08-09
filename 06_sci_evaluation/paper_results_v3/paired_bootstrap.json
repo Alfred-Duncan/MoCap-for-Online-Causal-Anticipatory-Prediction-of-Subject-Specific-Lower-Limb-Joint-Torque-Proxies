@@ -1,0 +1,30 @@
+{
+  "repetitions_requested": 5000,
+  "block_sec": 5.0,
+  "pairs": [
+    {
+      "pair": "contact_only vs emg_causal_phase",
+      "status": "ok",
+      "paired_windows": 1564,
+      "blocks": 23
+    },
+    {
+      "pair": "causal_phase_only vs emg_causal_phase",
+      "status": "ok",
+      "paired_windows": 1564,
+      "blocks": 23
+    },
+    {
+      "pair": "contact_only vs causal_phase_only",
+      "status": "ok",
+      "paired_windows": 1564,
+      "blocks": 23
+    },
+    {
+      "pair": "Online-Causal vs Offline-Reference",
+      "status": "ok",
+      "paired_windows": 1564,
+      "blocks": 23
+    }
+  ]
+}

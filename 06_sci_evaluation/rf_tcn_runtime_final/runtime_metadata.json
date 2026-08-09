@@ -1,0 +1,151 @@
+{
+  "benchmark_label": "online streaming computational benchmark",
+  "not_hard_real_time_certification": true,
+  "not_sensor_to_actuator_latency": true,
+  "checkpoint": "E:\\Alfred\\Desktop\\新学期动力学任务\\跑步机测试\\worked-flow\\06_sci_evaluation\\cpst_fast_v1\\results\\context_microsearch\\C1\\best_model.pt",
+  "horizon_ms": 100,
+  "window_ms": 500,
+  "stride_ms": 50,
+  "requested_updates": 6119,
+  "warmup_updates": 50,
+  "devices": [
+    "cpu",
+    "cuda"
+  ],
+  "scaler_meta": {
+    "feature_names": [
+      "causal_stance_R",
+      "causal_rear_contact_R",
+      "causal_fore_contact_R",
+      "causal_stance_phase",
+      "causal_stance_phase_sin",
+      "causal_stance_phase_cos"
+    ],
+    "scaler_source": "training windows from finalized train-only split via build_bundle; not the benchmarked streaming feature path",
+    "feature_count": 6
+  },
+  "raw_meta": {
+    "source": "original raw PCM files",
+    "raw_pcm_dir": "E:\\Alfred\\Desktop\\新学期动力学任务\\跑步机测试\\电信号",
+    "files": [
+      "blue_right_Gastrocnemius muscle.pcm",
+      "bule_ftf_right_Peroneus longus.pcm",
+      "red_left_Gastrocnemius muscle.pcm",
+      "yellow_ftf_left_Peroneus longus.pcm"
+    ],
+    "dtypes": {
+      "blue_right_Gastrocnemius muscle.pcm": "float64",
+      "bule_ftf_right_Peroneus longus.pcm": "float64",
+      "red_left_Gastrocnemius muscle.pcm": "float64",
+      "yellow_ftf_left_Peroneus longus.pcm": "float64"
+    },
+    "sample_count": 351117
+  },
+  "hardware": {
+    "cpu_model": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "runtime": {
+      "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+      "python_executable": "D:\\Anaconda\\python.exe",
+      "platform": "Windows-11-10.0.22631-SP0",
+      "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "cpu_logical_cores": 20,
+      "git_commit": "0b9bcc1de4a744287a9fa8c4636daa2add1a05a7",
+      "ram_gb": 31.71,
+      "torch": "2.9.0+cu130",
+      "cuda_available": true,
+      "cuda_version": "13.0",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+    }
+  },
+  "summaries": [
+    {
+      "device": "cpu",
+      "benchmark_label": "online streaming computational benchmark",
+      "checkpoint": "E:\\Alfred\\Desktop\\新学期动力学任务\\跑步机测试\\worked-flow\\06_sci_evaluation\\cpst_fast_v1\\results\\context_microsearch\\C1\\best_model.pt",
+      "parameters": 1353220,
+      "cold_start_complete_update_ms": 139.18740022927523,
+      "warmup_updates": 50,
+      "timed_updates": 6069,
+      "deadline_ms": 50,
+      "deadline_miss_count": 1658,
+      "deadline_miss_percent": 27.319162959301366,
+      "components": {
+        "stateful_feature_context_update_ms": {
+          "median_ms": 18.190499395132065,
+          "p95_ms": 44.68070138245821,
+          "p99_ms": 47.24474009126425,
+          "max_ms": 58.26380057260394
+        },
+        "window_assembly_ms": {
+          "median_ms": 0.21329987794160843,
+          "p95_ms": 0.3605000674724579,
+          "p99_ms": 0.4298880510032174,
+          "max_ms": 3.5608001053333282
+        },
+        "normalization_tensor_transfer_ms": {
+          "median_ms": 0.04840036854147911,
+          "p95_ms": 0.07690023630857468,
+          "p99_ms": 0.10499194264411908,
+          "max_ms": 0.9975000284612179
+        },
+        "model_inference_ms": {
+          "median_ms": 15.42779989540577,
+          "p95_ms": 22.99771998077631,
+          "p99_ms": 26.10858377069235,
+          "max_ms": 59.981999918818474
+        },
+        "complete_update_ms": {
+          "median_ms": 33.83819852024317,
+          "p95_ms": 67.14799841865897,
+          "p99_ms": 71.36965107172728,
+          "max_ms": 105.62509950250387
+        }
+      }
+    },
+    {
+      "device": "cuda",
+      "benchmark_label": "online streaming computational benchmark",
+      "checkpoint": "E:\\Alfred\\Desktop\\新学期动力学任务\\跑步机测试\\worked-flow\\06_sci_evaluation\\cpst_fast_v1\\results\\context_microsearch\\C1\\best_model.pt",
+      "parameters": 1353220,
+      "cold_start_complete_update_ms": 274.6923975646496,
+      "warmup_updates": 50,
+      "timed_updates": 6069,
+      "deadline_ms": 50,
+      "deadline_miss_count": 0,
+      "deadline_miss_percent": 0.0,
+      "components": {
+        "stateful_feature_context_update_ms": {
+          "median_ms": 17.30690011754632,
+          "p95_ms": 19.388280156999823,
+          "p99_ms": 22.66866330057382,
+          "max_ms": 32.82369999215007
+        },
+        "window_assembly_ms": {
+          "median_ms": 0.19120005890727043,
+          "p95_ms": 0.25102002546191204,
+          "p99_ms": 0.34155992791056616,
+          "max_ms": 3.5300003364682198
+        },
+        "normalization_tensor_transfer_ms": {
+          "median_ms": 0.21780002862215042,
+          "p95_ms": 0.3661198541522025,
+          "p99_ms": 0.7729121856391389,
+          "max_ms": 3.4944997169077396
+        },
+        "model_inference_ms": {
+          "median_ms": 1.468299888074398,
+          "p95_ms": 2.5114399380981913,
+          "p99_ms": 2.9819477349519716,
+          "max_ms": 5.26389991864562
+        },
+        "complete_update_ms": {
+          "median_ms": 19.32110032066703,
+          "p95_ms": 21.778343245387074,
+          "p99_ms": 25.030027162283652,
+          "max_ms": 34.77390017360449
+        }
+      }
+    }
+  ],
+  "git_commit": "0b9bcc1de4a744287a9fa8c4636daa2add1a05a7"
+}

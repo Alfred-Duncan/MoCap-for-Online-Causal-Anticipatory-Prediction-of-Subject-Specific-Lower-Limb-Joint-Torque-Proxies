@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -9,11 +10,11 @@ from pathlib import Path
 
 import pandas as pd
 
-from sci_common import RESULTS_DIR, git_commit_hash
+from sci_common import RESULTS_ONLINE_DIR, git_commit_hash
 
 
 ROOT = Path(__file__).resolve().parent
-RESULTS_ONLINE = ROOT / "results_online"
+RESULTS_ONLINE = RESULTS_ONLINE_DIR
 MAIN_SEED = 2026
 FULL_SEEDS = [2024, 2025, 2026, 2027, 2028]
 INPUT_SETS = ["engineered_emg", "contact_only", "causal_phase_only", "emg_contact", "emg_causal_phase"]
@@ -113,6 +114,12 @@ def write_alignment_report() -> None:
         "online_runtime_policy": "offset is fixed before streaming replay and is not tuned during validation/test inference",
         "limitation": "Current dataset lacks hardware synchronization; this is real-time-compatible replay, not automatic online sync validation.",
     }
+    override = os.environ.get("SCI_ALIGNMENT_REPORT_JSON")
+    if override:
+        override_path = Path(override)
+        if not override_path.exists():
+            raise FileNotFoundError(f"SCI_ALIGNMENT_REPORT_JSON does not exist: {override_path}")
+        payload.update(json.loads(override_path.read_text(encoding="utf-8")))
     (RESULTS_ONLINE / "alignment_calibration_report.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 

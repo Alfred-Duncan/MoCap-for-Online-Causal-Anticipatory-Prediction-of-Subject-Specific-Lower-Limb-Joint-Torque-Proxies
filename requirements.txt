@@ -3,6 +3,10 @@ pandas
 matplotlib
 opencv-python
 tqdm
-python-pptx
 sympy
-# SAM2 tracking additionally requires a compatible PyTorch/CUDA installation.
+scipy
+scikit-learn
+torch
+
+# Marker tracking with SAM2 additionally requires a compatible SAM2 installation
+# and a PyTorch/CUDA build appropriate for the local GPU.

@@ -1,64 +1,97 @@
-# MoCap for Online Causal Anticipatory Prediction of Subject-Specific Lower-Limb Joint Torque Proxies
+# MoCap RF-TCN Torque Proxy Prediction
 
-This repository contains the source code for a treadmill motion-capture and sEMG workflow that reconstructs right-leg marker kinematics, builds subject-specific lower-limb torque proxy labels, and evaluates online causal prediction models for future joint torque proxies.
+This repository is the compact code release for the final subject-specific lower-limb torque-proxy prediction workflow. It keeps the reproducible source code and selected derived CSV/JSON results for the final reported model, while excluding private raw videos, raw sEMG files, large intermediate caches, and model checkpoints.
 
-The repository is code-only. Raw videos, sEMG recordings, intermediate tracking masks, trained checkpoints, generated figures, and experiment result tables are not included.
+## Scope
 
-## Pipeline
+Kept in the main tree:
 
-1. Video preprocessing and marker-mask tracking.
-2. Dual-view marker center extraction and paired front/side fusion.
-3. Approximate 3D right-leg reconstruction.
-4. Subject-specific torque proxy generation from reconstructed kinematics.
-5. Dense sEMG-kinematics alignment and baseline intent models.
-6. Scientific evaluation of offline and online causal prediction models, including streaming validation, latency benchmarking, horizon tests, ablations, baselines, and seed stability.
+- video marker processing, synchronization, online-causal contact/phase feature generation
+- right-leg 3D reconstruction and torque-proxy generation code
+- final RF-TCN training/evaluation code
+- K7 vs K9 controlled receptive-field ablation
+- five-seed RF-TCN stability results
+- train-only alignment local sensitivity results
+- final online streaming computational runtime benchmark
+- paper table/result export scripts and selected derived CSV/JSON outputs
+
+Not kept:
+
+- raw participant videos and raw sEMG recordings
+- trained `.pt` checkpoints
+- historical exploratory architecture folders such as CPST, PAM-TCN, JH-CMRF, and RF-GTCN
+- presentation files and long method notes
 
 ## Repository Layout
 
-- `01_video/`: video compression utilities.
-- `02_sam2_masks/`: marker mask tracking and mask editing utilities.
-- `03_merge_and_centers/`: tracking run merge, subset copy, and marker-center extraction.
-- `04_right_leg_3d/`: dual-view origin selection, 3D right-leg fusion, gap filling, and preview generation.
-- `05_emg_torque_intent_model/`: dense EMG-kinematics mapping and exploratory EMG-to-torque models.
-- `06_sci_evaluation/`: SCI-facing offline and online causal prediction experiments.
-- Root `right_leg_true3d_*.py`: 3D preprocessing, kinematics, and torque proxy generation scripts.
+- `01_video/`, `02_sam2_masks/`, `03_merge_and_centers/`, `04_right_leg_3d/`: marker extraction, merging, and 3D reconstruction utilities.
+- `align_emg_to_kinematics.py`: video-sEMG alignment utilities.
+- `right_leg_true3d_*.py`: torque-proxy generation from reconstructed 3D marker trajectories.
+- `06_sci_evaluation/online_pipeline/`: online-causal raw/stateful feature processing.
+- `06_sci_evaluation/train.py`, `06_sci_evaluation/sci_dataset.py`, `06_sci_evaluation/metrics.py`: core SCI training/evaluation code.
+- `06_sci_evaluation/rf_tcn_seed_stability/`: final RF-TCN five-seed stability scripts and CSV/JSON outputs.
+- `06_sci_evaluation/rf_tcn_kernel_ablation/`: controlled K7 vs K9 ablation outputs.
+- `06_sci_evaluation/alignment_sensitivity/`: train-only local synchronization sensitivity CSV.
+- `06_sci_evaluation/rf_tcn_runtime_final/`: final online streaming computational benchmark outputs.
+- `06_sci_evaluation/paper_results_v3/`: selected derived tables, bootstrap statistics, method config, and audit JSON/CSV.
 
-## Environment
+## Run Order
 
-Install the shared Python dependencies:
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-The training and online evaluation scripts use PyTorch. A CUDA-capable GPU is recommended for full experiments.
-
-## Main Entry Points
-
-Generate right-leg torque proxy data:
+Prepare local private data outside Git, then run the processing stages as needed:
 
 ```bash
+python align_emg_to_kinematics.py
 powershell -ExecutionPolicy Bypass -File run_right_leg_true3d_pipeline.ps1
+python 06_sci_evaluation/splits.py
 ```
 
-Run the offline SCI experiment suite:
+Run the final RF-TCN five-seed stability study:
 
 ```bash
-python 06_sci_evaluation/run_all_sci_experiments.py
+python 06_sci_evaluation/rf_tcn_seed_stability/scripts/run_rf_tcn_seed_stability.py --device cuda --force
 ```
 
-Run the online causal SCI experiment suite:
+`--force` is recommended for a clean clone because checkpoints are intentionally not stored in Git. If a local seed-2026 C1/RF-TCN checkpoint is available, set `RF_TCN_SOURCE_C1_DIR` to its directory and omit `--force` to reuse it.
+
+Run the final K7 vs K9 and alignment checks:
 
 ```bash
-python 06_sci_evaluation/run_online_sci_experiments.py --full
+python 06_sci_evaluation/final_q2_checks.py
 ```
 
-Run quick smoke checks:
+Run the final online streaming computational benchmark:
 
 ```bash
-python 06_sci_evaluation/run_online_sci_experiments.py --quick
+python 06_sci_evaluation/run_rf_tcn_runtime_final.py
 ```
 
-## Data
+If the final seed-2026 checkpoint is stored outside the default path, set:
 
-The code expects local raw/intermediate data paths from the original experiment workspace. Before reproducing experiments, place the required videos, marker-center CSV files, EMG files, torque-proxy CSV files, and split/result directories in the paths expected by the scripts or update the path constants locally.
+```bash
+set RF_TCN_CHECKPOINT=path\to\best_model.pt
+```
+
+## Key Derived Results
+
+- Final five-seed RF-TCN mean MAE: `0.133802`
+- K7 mean MAE: `0.134970`
+- K9 mean MAE: `0.133802`
+- K9 minus K7 MAE: `-0.001168`
+- K9 better seeds: `3/5`
+- K7 vs K9 seed-2026 paired 5-s block bootstrap Delta MAE 95% CI: `[-0.006157, 0.000147]`
+- Final CUDA complete-update p95: `21.778343 ms`
+- Final CUDA complete-update p99: `25.030027 ms`
+- Final CUDA deadline miss percentage: `0.000000%`
+- Alignment local stability: `STABLE_LOCAL_MAXIMUM`
+
+These are online streaming computational benchmark numbers, not hard real-time certification and not sensor-to-actuator latency.
+
+## Data Availability
+
+Raw participant video, raw sEMG, and model checkpoints are not included because they may contain private participant information and large binary artifacts. The repository contains source code and derived CSV/JSON outputs needed to inspect the final workflow. Full reruns require local access to the private experimental files with the same directory conventions or environment-variable overrides.

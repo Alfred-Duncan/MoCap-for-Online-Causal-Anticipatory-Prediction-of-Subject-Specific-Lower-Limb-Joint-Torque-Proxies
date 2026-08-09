@@ -1,0 +1,255 @@
+{
+  "scalers_fit_training_data_only": "SciDatasetBundle _fit_scalers uses train windows only",
+  "validation_used_for_model_selection_only": "train.py uses validation torque loss for early stopping; test is evaluated after model selection",
+  "test_never_used_for_tuning": true,
+  "split_boundary_purge_manifest_exists": true,
+  "actual_online_causal_marker_source": {
+    "source": "unfilled marker trajectory with causal last-valid hold",
+    "code_path": "06_sci_evaluation/online_pipeline/online_marker_contact.py",
+    "default_csv_constant": "DEFAULT_UNFILLED_KINEMATICS_CSV",
+    "not_the_deployed_contact_source": "filled trajectory / offline validation artifacts",
+    "config_preprocessing_meta": {
+      "pipeline": "Online-Causal",
+      "emg": {
+        "source": "original raw PCM files",
+        "raw_pcm_dir": "E:\\Alfred\\Desktop\\新学期动力学任务\\跑步机测试\\电信号",
+        "files": [
+          "blue_right_Gastrocnemius muscle.pcm",
+          "bule_ftf_right_Peroneus longus.pcm",
+          "red_left_Gastrocnemius muscle.pcm",
+          "yellow_ftf_left_Peroneus longus.pcm"
+        ],
+        "dtypes": {
+          "blue_right_Gastrocnemius muscle.pcm": "float64",
+          "bule_ftf_right_Peroneus longus.pcm": "float64",
+          "red_left_Gastrocnemius muscle.pcm": "float64",
+          "yellow_ftf_left_Peroneus longus.pcm": "float64"
+        },
+        "sample_count": 306450,
+        "algorithm": "single-pass streaming causal EMG cleaner",
+        "near_zero_threshold": 0.001,
+        "causal_rolling_baseline": "median and MAD over trailing history only",
+        "baseline_window_ms": 1000,
+        "baseline_window_samples": 1000,
+        "spike_mad_threshold": 12.0,
+        "bad_sample_replacement": "last observation carried forward",
+        "max_short_gap_ms": 24,
+        "future_samples_used": false,
+        "centered_filtering_used": false,
+        "backward_fill_used": false,
+        "valid_fraction": 0.9857815304291075,
+        "max_dropout_duration_samples": 341,
+        "validity_mask_shape": [
+          4,
+          306450
+        ],
+        "dropout_duration_shape": [
+          4,
+          306450
+        ]
+      },
+      "contact": {
+        "source_marker_csv": "E:\\Alfred\\Desktop\\新学期动力学任务\\跑步机测试\\sam2_workflow\\tracking_results_sam2_markers_merged\\paired_subset_20260504_135636\\approx_3d_right_leg\\approx_3d_right_leg.csv",
+        "source_marker_columns": [
+          "C_Z_mm",
+          "D_Z_mm"
+        ],
+        "marker_missing_handling": "last valid observation hold",
+        "marker_hold_max_frames": 30,
+        "future_marker_used": false,
+        "linear_interpolation_used": false,
+        "backward_fill_used": false,
+        "valid_frame_fraction": 1.0,
+        "contact_source": "unfilled marker trajectory with causal hold",
+        "invalid_marker_contact_policy": "invalid marker holds previous confirmed contact state; invalid is not interpreted as no-contact",
+        "rear_threshold_m": 0.08,
+        "fore_threshold_m": 0.04,
+        "debounce_on_frames": 2,
+        "debounce_off_frames": 2,
+        "contact_detection_delay_ms": 33.333333333333336,
+        "future_contact_correction_used": false,
+        "backward_time_shift_applied": false,
+        "resampling_method": "previous-frame zero-order hold",
+        "sample_count": 306450,
+        "sample_valid_fraction": 1.0
+      },
+      "phase": {
+        "uses_future_samples": false,
+        "algorithm": "single-pass streaming stance onset estimator",
+        "completed_cycles_used": 5,
+        "total_completed_cycles_seen": 244,
+        "history_cycles": 5,
+        "fallback_policy": "fixed default duration 0.700 s until completed stance cycles exist",
+        "fallback_samples": 3383,
+        "pipeline": "Online-Causal"
+      },
+      "torque_proxy_label_policy": "physics-derived torque proxy remains offline reference target, never model input"
+    }
+  },
+  "leakage_validation": {},
+  "causal_contact_validation": {},
+  "online_prefix_validation": {
+    "pipeline": "Online-Causal",
+    "raw_pcm_loaded": true,
+    "unfilled_marker_loaded": true,
+    "online_emg_cleaner_runs": true,
+    "marker_causal_hold_runs": true,
+    "contact_causal": true,
+    "phase_causal": true,
+    "n_prefix_tests": 8,
+    "prefix_invariance_pass": true,
+    "prefix_failures": [],
+    "emg_prefix_invariance": true,
+    "marker_contact_prefix_invariance": true,
+    "phase_prefix_invariance": true,
+    "feature_prefix_invariance": true
+  },
+  "streaming_feature_equivalence": {
+    "implementation": "Batch-Causal Reference vs Streaming-Causal Implementation",
+    "tolerance": 1e-06,
+    "cleaned_emg_match": true,
+    "engineered_emg_match": true,
+    "contact_match": true,
+    "phase_match": true,
+    "full_feature_match": true,
+    "model_input_match": true,
+    "cleaned_emg_max_abs_difference": 0.0,
+    "engineered_emg_max_abs_difference": 1.601874828338623e-07,
+    "contact_max_abs_difference": 0.0,
+    "phase_max_abs_difference": 5.662441253662109e-07,
+    "full_feature_max_abs_difference": 5.662441253662109e-07,
+    "model_input_max_abs_difference": 5.662441253662109e-07,
+    "online_compatible": true
+  },
+  "streaming_model_equivalence": {
+    "checkpoint_path": "E:\\Alfred\\Desktop\\新学期动力学任务\\跑步机测试\\worked-flow\\06_sci_evaluation\\results_train_only_alignment\\results_online\\proposed_tcn_h100_emg_causal_phase_seed2026\\best_model.pt",
+    "config_path": "E:\\Alfred\\Desktop\\新学期动力学任务\\跑步机测试\\worked-flow\\06_sci_evaluation\\results_train_only_alignment\\results_online\\proposed_tcn_h100_emg_causal_phase_seed2026\\config.json",
+    "model": "proposed_tcn",
+    "horizon_ms": 100,
+    "feature_set": "emg_causal_phase",
+    "device": "cpu",
+    "n_predictions_compared": 1564,
+    "prediction_match": true,
+    "tolerance": 0.0001,
+    "prediction_max_abs_difference": 2.110004425048828e-05,
+    "prediction_mean_abs_difference": 1.688686097622849e-06,
+    "per_joint_max_abs_difference": {
+      "hip_yaw": 7.063150405883789e-06,
+      "hip_pitch": 9.700655937194824e-06,
+      "knee_pitch": 8.434057235717773e-06,
+      "ankle_pitch": 2.110004425048828e-05
+    },
+    "anchors_compared": {
+      "source": "strict TEST windows from SciDatasetBundle",
+      "first_anchor_sample": 4165,
+      "last_anchor_sample": 304102
+    },
+    "normalization": "train-only signal_mean/signal_std from SciDatasetBundle; no online/test/window z-score"
+  },
+  "realtime_checkpoint_benchmark": {
+    "runtime": {
+      "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+      "python_executable": "D:\\Anaconda\\python.exe",
+      "platform": "Windows-11-10.0.22631-SP0",
+      "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "cpu_logical_cores": 20,
+      "git_commit": "c661fc591bd73d865fc3881889429f662d22a5a9",
+      "ram_gb": 31.71,
+      "torch": "2.9.0+cu130",
+      "cuda_available": true,
+      "cuda_version": "13.0",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+    },
+    "hardware": {
+      "cpu_model": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "cpu_logical_cores": 20,
+      "ram_gb": 31.71,
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "cuda_version": "13.0",
+      "pytorch": "2.9.0+cu130",
+      "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+      "os": "Windows-11-10.0.22631-SP0"
+    },
+    "prediction_update_stride_ms": 50,
+    "represented_signal_duration_sec": 306.45,
+    "quick_max_updates": null,
+    "device_summaries": [
+      {
+        "device": "cpu",
+        "model": "proposed_tcn",
+        "checkpoint_path": "E:\\Alfred\\Desktop\\新学期动力学任务\\跑步机测试\\worked-flow\\06_sci_evaluation\\results_train_only_alignment\\results_online\\proposed_tcn_h100_emg_causal_phase_seed2026\\best_model.pt",
+        "config_path": "E:\\Alfred\\Desktop\\新学期动力学任务\\跑步机测试\\worked-flow\\06_sci_evaluation\\results_train_only_alignment\\results_online\\proposed_tcn_h100_emg_causal_phase_seed2026\\config.json",
+        "horizon_ms": 100,
+        "n_updates": 6119,
+        "deadline_ms": 50,
+        "deadline_miss_count": 161,
+        "deadline_miss_rate": 0.026311488805360352,
+        "model_inference": {
+          "mean_ms": 15.047374897102094,
+          "median_ms": 14.864400029182434,
+          "std_ms": 1.4514684728843283,
+          "p90_ms": 16.835260111838576,
+          "p95_ms": 17.877319827675816,
+          "p99_ms": 19.36956780031323,
+          "max_ms": 33.274199813604355
+        },
+        "complete_end_to_end_update": {
+          "mean_ms": 39.86970936229005,
+          "median_ms": 38.79110096022487,
+          "std_ms": 4.706168098880903,
+          "p90_ms": 44.26861982792616,
+          "p95_ms": 47.02048036269843,
+          "p99_ms": 57.97132083214817,
+          "max_ms": 204.12310026586056
+        }
+      },
+      {
+        "device": "cuda",
+        "model": "proposed_tcn",
+        "checkpoint_path": "E:\\Alfred\\Desktop\\新学期动力学任务\\跑步机测试\\worked-flow\\06_sci_evaluation\\results_train_only_alignment\\results_online\\proposed_tcn_h100_emg_causal_phase_seed2026\\best_model.pt",
+        "config_path": "E:\\Alfred\\Desktop\\新学期动力学任务\\跑步机测试\\worked-flow\\06_sci_evaluation\\results_train_only_alignment\\results_online\\proposed_tcn_h100_emg_causal_phase_seed2026\\config.json",
+        "horizon_ms": 100,
+        "n_updates": 6119,
+        "deadline_ms": 50,
+        "deadline_miss_count": 122,
+        "deadline_miss_rate": 0.019937898349403498,
+        "model_inference": {
+          "mean_ms": 6.17276734917075,
+          "median_ms": 4.3358998373150826,
+          "std_ms": 6.2186752365659235,
+          "p90_ms": 13.096239883452654,
+          "p95_ms": 17.07311985082924,
+          "p99_ms": 30.484472010284616,
+          "max_ms": 209.46290018036962
+        },
+        "complete_end_to_end_update": {
+          "mean_ms": 32.82057183814007,
+          "median_ms": 32.002400141209364,
+          "std_ms": 7.781652655250665,
+          "p90_ms": 40.31084161251783,
+          "p95_ms": 44.166521076112986,
+          "p99_ms": 54.5812265295535,
+          "max_ms": 371.7955006286502
+        }
+      }
+    ],
+    "primary_device": "cuda",
+    "deadline_miss_count": 122,
+    "deadline_miss_rate": 0.019937898349403498,
+    "meets_20hz_update": true,
+    "meets_20hz_update_rule": "PASS when p95 end-to-end computational latency is below the 50 ms update stride; deadline miss rate is reported separately from real per-update measurements.",
+    "real_time_factor": 0.6400480028241873,
+    "latency_context": {
+      "sensing_delay": "not measured; hardware synchronization unavailable",
+      "contact_detection_delay_ms": 33.333333333333336,
+      "history_buffer_ms": 500,
+      "history_buffer_is_computational_latency": false,
+      "effective_anticipation_ms_at_100ms_p95_compute": 55.833478923887014,
+      "effective_anticipation_note": "does not subtract sensor acquisition delay, hardware sync delay, or contact debounce decision delay"
+    }
+  },
+  "train_only_alignment_estimation": "PASS",
+  "full_train_only_alignment_rerun": "PASS",
+  "final_paper_tables_use_train_only_alignment": "PASS",
+  "overall_synchronization_leakage_safe_for_final_claim": "PASS"
+}

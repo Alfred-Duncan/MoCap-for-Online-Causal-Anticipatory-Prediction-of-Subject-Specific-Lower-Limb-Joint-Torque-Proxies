@@ -1,0 +1,35 @@
+{
+  "seed": 2028,
+  "model": "K7_context_TCN",
+  "hidden": 128,
+  "kernel_size": 7,
+  "dropout": 0.15,
+  "dilations": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "simple_torque_head": true,
+  "loss": "SmoothL1Loss",
+  "optimizer": "AdamW lr=2e-4 weight_decay=1e-4",
+  "best_epoch": 31,
+  "validation_mean_mae": 0.11393589771520361,
+  "parameters": 1056772,
+  "train_seconds": 74.69041460007429,
+  "git_commit": "e2d9e3788213418d741b8d6d7f15900224932d05",
+  "runtime": {
+    "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+    "python_executable": "D:\\Anaconda\\python.exe",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_logical_cores": 20,
+    "git_commit": "e2d9e3788213418d741b8d6d7f15900224932d05",
+    "ram_gb": 31.71,
+    "torch": "2.9.0+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+  }
+}

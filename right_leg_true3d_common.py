@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import os
 
 import numpy as np
 import pandas as pd
@@ -30,20 +31,23 @@ TORQUE3D_PNG = INPUT_CSV.with_name("approx_3d_right_leg_true3d_lagrange_jtf_torq
 TORQUE3D_NORM_PNG = INPUT_CSV.with_name("approx_3d_right_leg_true3d_lagrange_jtf_torque_nm_per_kg.png")
 
 FPS = 60.0
-TOTAL_MASS = 60.0
+TOTAL_MASS = 60.0 * float(os.environ.get("TORQUE_REFERENCE_MASS_SCALE", "1.0"))
 G = 9.81
 
-M_THIGH = 0.10 * TOTAL_MASS
-M_SHANK = 0.0465 * TOTAL_MASS
-M_FOOT = 0.0145 * TOTAL_MASS
-M_TOE = 0.0030 * TOTAL_MASS
+SEGMENT_MASS_SCALE = float(os.environ.get("TORQUE_SEGMENT_MASS_FRACTION_SCALE", "1.0"))
+M_THIGH = 0.10 * SEGMENT_MASS_SCALE * TOTAL_MASS
+M_SHANK = 0.0465 * SEGMENT_MASS_SCALE * TOTAL_MASS
+M_FOOT = 0.0145 * SEGMENT_MASS_SCALE * TOTAL_MASS
+M_TOE = 0.0030 * SEGMENT_MASS_SCALE * TOTAL_MASS
 M_RIGHT_LEG = M_THIGH + M_SHANK + M_FOOT + M_TOE
 M_UNMEASURED_BODY = TOTAL_MASS - M_RIGHT_LEG
 
-COM_THIGH = 0.433
-COM_SHANK = 0.433
-COM_FOOT_FROM_ANKLE = 0.50
-COM_TOE = 0.50
+SEGMENT_COM_SCALE = float(os.environ.get("TORQUE_SEGMENT_COM_FRACTION_SCALE", "1.0"))
+COM_THIGH = 0.433 * SEGMENT_COM_SCALE
+COM_SHANK = 0.433 * SEGMENT_COM_SCALE
+COM_FOOT_FROM_ANKLE = 0.50 * SEGMENT_COM_SCALE
+COM_TOE = 0.50 * SEGMENT_COM_SCALE
+UNMEASURED_BODY_COM_HEIGHT_M = 0.225 * float(os.environ.get("TORQUE_UNMEASURED_BODY_COM_HEIGHT_SCALE", "1.0"))
 
 K_THIGH = 0.323
 K_SHANK = 0.302
@@ -52,8 +56,9 @@ K_FOOT = 0.475
 SHOE_LEN_M = 0.230
 HEEL_EXTRA_RATIO = 0.12
 FORE_EXTRA_RATIO = 0.25
-CONTACT_FORE_Z_M = 0.04
-CONTACT_REAR_Z_M = 0.08
+CONTACT_THRESHOLD_SCALE = float(os.environ.get("TORQUE_CONTACT_THRESHOLD_SCALE", "1.0"))
+CONTACT_FORE_Z_M = 0.04 * CONTACT_THRESHOLD_SCALE
+CONTACT_REAR_Z_M = 0.08 * CONTACT_THRESHOLD_SCALE
 
 ENABLE_SMOOTH = True
 SMOOTH_WINDOW = 31
@@ -225,7 +230,7 @@ def compute_newton_grf(
     com_shank = smooth_array(knee + COM_SHANK * (hind - knee))
     com_foot = smooth_array(hind + COM_FOOT_FROM_ANKLE * (toe_tip - hind))
     com_toe = smooth_array(fore + COM_TOE * (toe_tip - fore))
-    com_unmeasured = smooth_array(hip + np.array([0.0, 0.0, 0.225]))
+    com_unmeasured = smooth_array(hip + np.array([0.0, 0.0, UNMEASURED_BODY_COM_HEIGHT_M]))
 
     gvec = np.array([0.0, 0.0, -G], dtype=float)
 

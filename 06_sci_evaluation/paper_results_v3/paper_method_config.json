@@ -1,0 +1,351 @@
+{
+  "source_run": "06_sci_evaluation/results_train_only_alignment/results_online/proposed_tcn_h100_emg_causal_phase_seed2026",
+  "optimizer": "AdamW",
+  "batch_size": 128,
+  "tcn_kernel_size": 7,
+  "tcn_dilations": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "tcn_blocks": 5,
+  "tcn_convolutions_per_block": 2,
+  "tcn_hidden_channels": 128,
+  "weight_decay": 0.0001,
+  "scheduler": null,
+  "torque_regression_loss": "SmoothL1Loss",
+  "phase_classification_loss": "CrossEntropyLoss",
+  "auxiliary_classification_target": "coarse activity/locomotion state derived from CausalWindow.coarse_phase; not gait stance phase",
+  "activity_embedding_dimension": 16,
+  "number_of_auxiliary_classes": 8,
+  "activity_class_names": [
+    "stand",
+    "speed_up_walk",
+    "fast_jog",
+    "slow_down_walk",
+    "cross_step",
+    "small_jump",
+    "squat",
+    "backward"
+  ],
+  "activity_class_id_mapping": {
+    "stand": 0,
+    "speed_up_walk": 1,
+    "fast_jog": 2,
+    "slow_down_walk": 3,
+    "cross_step": 4,
+    "small_jump": 5,
+    "squat": 6,
+    "backward": 7
+  },
+  "gradient_clipping": "clip_grad_norm_(parameters, 1.0)",
+  "initialization": "PyTorch module defaults unless otherwise specified in model class",
+  "trainable_parameters": 1092748,
+  "python_version": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+  "pytorch_version": "2.9.0+cu130",
+  "cuda_version": "13.0",
+  "hardware": {
+    "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+    "python_executable": "D:\\Anaconda\\python.exe",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_logical_cores": 20,
+    "git_commit": "c661fc591bd73d865fc3881889429f662d22a5a9",
+    "ram_gb": 31.71,
+    "torch": "2.9.0+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+  },
+  "main_config": {
+    "model": "proposed_tcn",
+    "feature_set": "emg_causal_phase",
+    "horizon_ms": 100,
+    "pipeline": "online_causal",
+    "output_dir": "E:\\Alfred\\Desktop\\新学期动力学任务\\跑步机测试\\worked-flow\\06_sci_evaluation\\results_train_only_alignment\\results_online\\proposed_tcn_h100_emg_causal_phase_seed2026",
+    "epochs": 80,
+    "batch_size": 128,
+    "hidden": 128,
+    "dropout": 0.15,
+    "lr": 0.0002,
+    "phase_loss_weight": 0.25,
+    "torque_loss_weight": 1.0,
+    "patience": 12,
+    "seed": 2026,
+    "quick": false,
+    "measure_cpu_latency": false,
+    "feature_count": 38,
+    "feature_names": [
+      "blue_right_Gastrocnemius muscle__raw",
+      "bule_ftf_right_Peroneus longus__raw",
+      "red_left_Gastrocnemius muscle__raw",
+      "yellow_ftf_left_Peroneus longus__raw",
+      "blue_right_Gastrocnemius muscle__rectified",
+      "bule_ftf_right_Peroneus longus__rectified",
+      "red_left_Gastrocnemius muscle__rectified",
+      "yellow_ftf_left_Peroneus longus__rectified",
+      "blue_right_Gastrocnemius muscle__causal_envelope_50ms",
+      "bule_ftf_right_Peroneus longus__causal_envelope_50ms",
+      "red_left_Gastrocnemius muscle__causal_envelope_50ms",
+      "yellow_ftf_left_Peroneus longus__causal_envelope_50ms",
+      "blue_right_Gastrocnemius muscle__causal_rms_50ms",
+      "bule_ftf_right_Peroneus longus__causal_rms_50ms",
+      "red_left_Gastrocnemius muscle__causal_rms_50ms",
+      "yellow_ftf_left_Peroneus longus__causal_rms_50ms",
+      "blue_right_Gastrocnemius muscle__causal_envelope_slope",
+      "bule_ftf_right_Peroneus longus__causal_envelope_slope",
+      "red_left_Gastrocnemius muscle__causal_envelope_slope",
+      "yellow_ftf_left_Peroneus longus__causal_envelope_slope",
+      "blue_right_Gastrocnemius muscle__causal_rms_slope",
+      "bule_ftf_right_Peroneus longus__causal_rms_slope",
+      "red_left_Gastrocnemius muscle__causal_rms_slope",
+      "yellow_ftf_left_Peroneus longus__causal_rms_slope",
+      "env_right_gastro_minus_left_gastro",
+      "env_right_peroneus_minus_left_peroneus",
+      "env_right_total_minus_left_total",
+      "env_right_left_ratio",
+      "rms_right_gastro_minus_left_gastro",
+      "rms_right_peroneus_minus_left_peroneus",
+      "rms_right_total_minus_left_total",
+      "rms_right_left_ratio",
+      "causal_stance_R",
+      "causal_rear_contact_R",
+      "causal_fore_contact_R",
+      "causal_stance_phase",
+      "causal_stance_phase_sin",
+      "causal_stance_phase_cos"
+    ],
+    "preprocessing_meta": {
+      "pipeline": "Online-Causal",
+      "emg": {
+        "source": "original raw PCM files",
+        "raw_pcm_dir": "E:\\Alfred\\Desktop\\新学期动力学任务\\跑步机测试\\电信号",
+        "files": [
+          "blue_right_Gastrocnemius muscle.pcm",
+          "bule_ftf_right_Peroneus longus.pcm",
+          "red_left_Gastrocnemius muscle.pcm",
+          "yellow_ftf_left_Peroneus longus.pcm"
+        ],
+        "dtypes": {
+          "blue_right_Gastrocnemius muscle.pcm": "float64",
+          "bule_ftf_right_Peroneus longus.pcm": "float64",
+          "red_left_Gastrocnemius muscle.pcm": "float64",
+          "yellow_ftf_left_Peroneus longus.pcm": "float64"
+        },
+        "sample_count": 306450,
+        "algorithm": "single-pass streaming causal EMG cleaner",
+        "near_zero_threshold": 0.001,
+        "causal_rolling_baseline": "median and MAD over trailing history only",
+        "baseline_window_ms": 1000,
+        "baseline_window_samples": 1000,
+        "spike_mad_threshold": 12.0,
+        "bad_sample_replacement": "last observation carried forward",
+        "max_short_gap_ms": 24,
+        "future_samples_used": false,
+        "centered_filtering_used": false,
+        "backward_fill_used": false,
+        "valid_fraction": 0.9857815304291075,
+        "max_dropout_duration_samples": 341,
+        "validity_mask_shape": [
+          4,
+          306450
+        ],
+        "dropout_duration_shape": [
+          4,
+          306450
+        ]
+      },
+      "contact": {
+        "source_marker_csv": "E:\\Alfred\\Desktop\\新学期动力学任务\\跑步机测试\\sam2_workflow\\tracking_results_sam2_markers_merged\\paired_subset_20260504_135636\\approx_3d_right_leg\\approx_3d_right_leg.csv",
+        "source_marker_columns": [
+          "C_Z_mm",
+          "D_Z_mm"
+        ],
+        "marker_missing_handling": "last valid observation hold",
+        "marker_hold_max_frames": 30,
+        "future_marker_used": false,
+        "linear_interpolation_used": false,
+        "backward_fill_used": false,
+        "valid_frame_fraction": 1.0,
+        "contact_source": "unfilled marker trajectory with causal hold",
+        "invalid_marker_contact_policy": "invalid marker holds previous confirmed contact state; invalid is not interpreted as no-contact",
+        "rear_threshold_m": 0.08,
+        "fore_threshold_m": 0.04,
+        "debounce_on_frames": 2,
+        "debounce_off_frames": 2,
+        "contact_detection_delay_ms": 33.333333333333336,
+        "future_contact_correction_used": false,
+        "backward_time_shift_applied": false,
+        "resampling_method": "previous-frame zero-order hold",
+        "sample_count": 306450,
+        "sample_valid_fraction": 1.0
+      },
+      "phase": {
+        "uses_future_samples": false,
+        "algorithm": "single-pass streaming stance onset estimator",
+        "completed_cycles_used": 5,
+        "total_completed_cycles_seen": 244,
+        "history_cycles": 5,
+        "fallback_policy": "fixed default duration 0.700 s until completed stance cycles exist",
+        "fallback_samples": 3383,
+        "pipeline": "Online-Causal"
+      },
+      "torque_proxy_label_policy": "physics-derived torque proxy remains offline reference target, never model input"
+    },
+    "torque_proxy_label": "physics-derived joint torque proxy",
+    "split_manifest_hash": "5abf7d033dc58e81aae8d5127df61203ab783eb4e717cfa9aaac47cf8684ca21"
+  },
+  "baseline_model_hyperparameters": {
+    "gru_h100_emg_causal_phase_seed2026": {
+      "model": "gru",
+      "architecture": {
+        "kind": "gru",
+        "hidden": 128,
+        "num_layers": 1,
+        "batch_first": true
+      },
+      "hidden": 128,
+      "dropout": 0.15,
+      "epochs": 80,
+      "batch_size": 128,
+      "lr": 0.0002,
+      "patience": 12,
+      "quick": false,
+      "trainable_parameters": 65028
+    },
+    "lstm_h100_emg_causal_phase_seed2026": {
+      "model": "lstm",
+      "architecture": {
+        "kind": "lstm",
+        "hidden": 128,
+        "num_layers": 1,
+        "batch_first": true
+      },
+      "hidden": 128,
+      "dropout": 0.15,
+      "epochs": 80,
+      "batch_size": 128,
+      "lr": 0.0002,
+      "patience": 12,
+      "quick": false,
+      "trainable_parameters": 86532
+    },
+    "mlp_h100_emg_causal_phase_seed2026": {
+      "model": "mlp",
+      "architecture": {
+        "input_dim": 19000,
+        "hidden_layers": [
+          128,
+          128
+        ],
+        "activation": "GELU",
+        "dropout": 0.15,
+        "output_dim": 4
+      },
+      "hidden": 128,
+      "dropout": 0.15,
+      "epochs": 80,
+      "batch_size": 128,
+      "lr": 0.0002,
+      "patience": 12,
+      "quick": false,
+      "trainable_parameters": 2449156
+    },
+    "proposed_tcn_h100_emg_causal_phase_seed2026": {
+      "model": "proposed_tcn",
+      "architecture": {
+        "kernel_size": 7,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "n_blocks": 5,
+        "convolutions_per_block": 2,
+        "hidden_channels": 128,
+        "activity_embedding_dim": 16,
+        "auxiliary_classification_target": "coarse activity/locomotion state from CausalWindow.coarse_phase; not gait stance phase",
+        "n_auxiliary_classes": 8,
+        "class_id_mapping": {
+          "stand": 0,
+          "speed_up_walk": 1,
+          "fast_jog": 2,
+          "slow_down_walk": 3,
+          "cross_step": 4,
+          "small_jump": 5,
+          "squat": 6,
+          "backward": 7
+        }
+      },
+      "hidden": 128,
+      "dropout": 0.15,
+      "epochs": 80,
+      "batch_size": 128,
+      "lr": 0.0002,
+      "patience": 12,
+      "quick": false,
+      "trainable_parameters": 1092748
+    },
+    "ridge_h100_emg_causal_phase_seed2026": {
+      "model": "ridge",
+      "architecture": {
+        "alpha": 1.0,
+        "fit_intercept": true
+      },
+      "hidden": 128,
+      "dropout": 0.15,
+      "epochs": 80,
+      "batch_size": 128,
+      "lr": 0.0002,
+      "patience": 12,
+      "quick": false,
+      "trainable_parameters": 76004
+    },
+    "tcn_h100_emg_causal_phase_seed2026": {
+      "model": "tcn",
+      "architecture": {
+        "kernel_size": 7,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "n_blocks": 5,
+        "convolutions_per_block": 2,
+        "hidden_channels": 128
+      },
+      "hidden": 128,
+      "dropout": 0.15,
+      "epochs": 80,
+      "batch_size": 128,
+      "lr": 0.0002,
+      "patience": 12,
+      "quick": false,
+      "trainable_parameters": 1089540
+    },
+    "transformer_h100_emg_causal_phase_seed2026": {
+      "model": "transformer",
+      "architecture": {
+        "nhead": 4,
+        "layers": 1,
+        "requested_hidden": 128,
+        "effective_hidden": 128,
+        "feedforward_dim": 256
+      },
+      "hidden": 128,
+      "dropout": 0.15,
+      "epochs": 80,
+      "batch_size": 128,
+      "lr": 0.0002,
+      "patience": 12,
+      "quick": false,
+      "trainable_parameters": 137988
+    }
+  }
+}

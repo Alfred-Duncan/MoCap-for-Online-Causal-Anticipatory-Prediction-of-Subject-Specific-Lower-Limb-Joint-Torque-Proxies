@@ -1,0 +1,7 @@
+﻿coarse_phase,episode_id,fine_phase,duration_sec,strategy,status,purge_gap_sec
+stand,0,initial_stand,4.367,purged_blocked_within_episode,strict holdout evaluable,0.7
+slow_down_walk,16,slow_down_walk @ 4.00 km/h,15.917,purged_blocked_within_episode,strict holdout evaluable,2.0
+slow_down_walk,20,slow_down_walk @ 2.50 km/h,23.183,purged_blocked_within_episode,strict holdout evaluable,2.0
+small_jump,21,small_jump,9.3,purged_blocked_within_episode,strict holdout evaluable,1.395
+squat,22,squat_to_stand,23.65,purged_blocked_within_episode,strict holdout evaluable,2.0
+backward,23,short_backward_walk,2.217,purged_blocked_within_episode,"not evaluable under strict holdout: duration=2.217s, available_after_purge=0.817s, minimum_required=2.253s",0.7

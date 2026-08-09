@@ -1,0 +1,25 @@
+{
+  "seeds": [
+    2024,
+    2025,
+    2026,
+    2027,
+    2028
+  ],
+  "new_training_runs": 4,
+  "seed_2026_reused": true,
+  "runtime": {
+    "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+    "python_executable": "D:\\Anaconda\\python.exe",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_logical_cores": 20,
+    "git_commit": "35555ca2058422b601efa7a4f895acfc64950cf0",
+    "ram_gb": 31.71,
+    "torch": "2.9.0+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+  },
+  "git_commit": "35555ca2058422b601efa7a4f895acfc64950cf0"
+}

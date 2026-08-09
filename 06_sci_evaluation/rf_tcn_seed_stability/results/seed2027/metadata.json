@@ -1,0 +1,19 @@
+{
+  "seed": 2027,
+  "model": "C1_RF_matched_TCN",
+  "hidden": 128,
+  "kernel_size": 9,
+  "dropout": 0.15,
+  "dilations": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "parameters": 1353220,
+  "best_epoch": 22,
+  "validation_mean_mae": 0.11178070861030799,
+  "train_seconds": 67.03587630018592,
+  "new_training_run": true
+}

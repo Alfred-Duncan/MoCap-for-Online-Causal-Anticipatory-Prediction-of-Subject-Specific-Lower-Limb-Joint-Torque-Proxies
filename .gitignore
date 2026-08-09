@@ -1,53 +1,46 @@
 __pycache__/
-*.py[cod]
-*.pyo
+*.pyc
 .pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.ipynb_checkpoints/
 
-# Local environments
-.venv/
-venv/
-env/
-*.egg-info/
+# keep a single top-level project overview only
+*.md
+!README.md
 
-# Raw and generated data
+# raw and generated large data
 *.mp4
 *.avi
 *.mov
 *.pcm
-*.npz
-*.npy
-*.csv
-*.xlsx
-*.json
-
-# Model artifacts
 *.pt
 *.pth
 *.ckpt
 *.onnx
-
-# Generated media and reports
-*.png
-*.jpg
-*.jpeg
-*.pdf
+*.npz
+*.xlsx
 *.pptx
+*.docx
 *.log
+*.out
+*.err
 
-# Pipeline output directories
-alignment_outputs/
+# local/private data locations
+data/
+raw_data/
+private_data/
+videos/
+emg_raw/
+kinematics_raw/
+
+# SAM2 and preview outputs
 **/masks/
 **/oriented_frames/
 **/*_frames/
 **/preview_3d_right_leg/
-**/results/
-**/results_online/
-**/figures/
-**/tables/
-**/splits/
-**/datasets/
+alignment_outputs/
+
+# training output folders
 emg_tcn_coarse_phase_torque*/
 05_emg_torque_intent_model/emg_*_coarse_phase_torque*/
+06_sci_evaluation/datasets/*.npz
+06_sci_evaluation/results_online/*_seed*/
+06_sci_evaluation/results_online/figures/*.png

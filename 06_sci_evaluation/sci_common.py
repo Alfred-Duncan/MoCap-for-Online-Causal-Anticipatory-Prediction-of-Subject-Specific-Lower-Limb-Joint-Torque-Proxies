@@ -31,17 +31,17 @@ DEFAULT_KINEMATICS_CSV = DEFAULT_DATA_DIR / "approx_3d_right_leg_filled.csv"
 DEFAULT_TORQUE_CSV = DEFAULT_DATA_DIR / "approx_3d_right_leg_true3d_lagrange_jtf_torque.csv"
 DEFAULT_SEGMENT_CSV = DEFAULT_DATA_DIR / "foot_activity_motion_segments_marked_kmh.csv"
 
-RESULTS_DIR = ROOT / "results"
-RESULTS_ONLINE_DIR = ROOT / "results_online"
-FIGURES_DIR = ROOT / "figures"
-TABLES_DIR = ROOT / "tables"
-SPLITS_DIR = ROOT / "splits"
-DATASETS_DIR = ROOT / "datasets"
-CONFIGS_DIR = ROOT / "configs"
+RESULTS_DIR = Path(os.environ.get("SCI_RESULTS_DIR", ROOT / "results"))
+RESULTS_ONLINE_DIR = Path(os.environ.get("SCI_RESULTS_ONLINE_DIR", ROOT / "results_online"))
+FIGURES_DIR = Path(os.environ.get("SCI_FIGURES_DIR", ROOT / "figures"))
+TABLES_DIR = Path(os.environ.get("SCI_TABLES_DIR", ROOT / "tables"))
+SPLITS_DIR = Path(os.environ.get("SCI_SPLITS_DIR", ROOT / "splits"))
+DATASETS_DIR = Path(os.environ.get("SCI_DATASETS_DIR", ROOT / "datasets"))
+CONFIGS_DIR = Path(os.environ.get("SCI_CONFIGS_DIR", ROOT / "configs"))
 
 EMG_FS = 1000
 KIN_FPS = 60.0
-KIN_START_FRAME = 493
+KIN_START_FRAME = int(os.environ.get("SCI_KIN_START_FRAME", "493"))
 OVERLAP_SAMPLES = 306450
 WINDOW_MS = 500
 STRIDE_MS = 50
