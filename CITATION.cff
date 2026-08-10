@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this repository in academic work, please cite the associated manuscript."
+title: "RF-TCN: Online-Causal Lower-Limb Torque-Proxy Forecasting"
+type: software
+authors:
+  - family-names: Tong
+    given-names: Ange
+repository-code: "https://github.com/Alfred-Duncan/RF-TCN"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Online-Causal Forecasting of Physics-Derived Lower-Limb Torque Proxies from Low-Cost Dual-View Motion Capture: A Subject-Specific Feasibility Study"
+  authors:
+    - family-names: Tong
+      given-names: Ange
+  year: 2026
